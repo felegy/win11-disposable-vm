@@ -1,0 +1,77 @@
+<!-- Sketch for the design review, not the final template. It passes virt-xml-validate of libvirt 12.0.0.
+     @STORE@, @UUID@ and @MAC@ are placeholders. Nothing here is measured on the notebook yet. -->
+<domain type='kvm'>
+  <name>win11</name>
+  <uuid>@UUID@</uuid>
+  <memory unit='GiB'>8</memory>
+  <vcpu placement='static'>4</vcpu>
+  <iothreads>1</iothreads>
+  <os firmware='efi'>
+    <type arch='x86_64' machine='q35'>hvm</type>
+    <firmware>
+      <feature enabled='yes' name='secure-boot'/>
+      <feature enabled='yes' name='enrolled-keys'/>
+    </firmware>
+    <nvram>@STORE@/run/nvram.fd</nvram>
+  </os>
+  <features>
+    <acpi/>
+    <apic/>
+    <hyperv mode='custom'>
+      <relaxed state='on'/>
+      <vapic state='on'/>
+      <spinlocks state='on' retries='8191'/>
+      <vpindex state='on'/>
+      <runtime state='on'/>
+      <synic state='on'/>
+      <stimer state='on'><direct state='on'/></stimer>
+      <reset state='on'/>
+      <frequencies state='on'/>
+      <tlbflush state='on'/>
+      <ipi state='on'/>
+    </hyperv>
+    <vmport state='off'/>
+    <smm state='on'/>
+  </features>
+  <cpu mode='host-passthrough' check='none' migratable='off'>
+    <topology sockets='1' dies='1' clusters='1' cores='4' threads='1'/>
+    <feature policy='disable' name='vmx'/>
+  </cpu>
+  <clock offset='localtime'>
+    <timer name='rtc' tickpolicy='catchup'/>
+    <timer name='pit' tickpolicy='delay'/>
+    <timer name='hpet' present='no'/>
+    <timer name='hypervclock' present='yes'/>
+  </clock>
+  <on_poweroff>destroy</on_poweroff>
+  <on_reboot>restart</on_reboot>
+  <on_crash>destroy</on_crash>
+  <devices>
+    <disk type='file' device='disk'>
+      <driver name='qemu' type='raw' cache='none' io='native' discard='unmap' iothread='1'/>
+      <source file='@STORE@/run/disk.raw'/>
+      <target dev='vda' bus='virtio'/>
+      <serial>win11-base</serial>
+      <boot order='1'/>
+    </disk>
+    <interface type='user'>
+      <mac address='@MAC@'/>
+      <backend type='passt'/>
+      <model type='virtio'/>
+      <link state='up'/>
+    </interface>
+    <tpm model='tpm-crb'>
+      <backend type='emulator' version='2.0' persistent_state='yes'>
+        <source type='dir' path='@STORE@/run/tpm'/>
+      </backend>
+    </tpm>
+    <channel type='spicevmc'><target type='virtio' name='com.redhat.spice.0'/></channel>
+    <channel type='unix'><target type='virtio' name='org.qemu.guest_agent.0'/></channel>
+    <input type='tablet' bus='usb'/>
+    <graphics type='spice'><listen type='none'/><image compression='off'/></graphics>
+    <video><model type='virtio' heads='1' primary='yes'/></video>
+    <sound model='ich9'><audio id='1'/></sound>
+    <audio id='1' type='spice'/>
+    <memballoon model='none'/>
+  </devices>
+</domain>
