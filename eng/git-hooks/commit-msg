@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# Refuses a commit message whose first line is not "<sign> <CODE> <message>". The rules: .claude/skills/git/SKILL.md.
+# Only agents run it, through core.hooksPath in .claude/settings.json. Nothing in .git/ points here.
+set -euo pipefail
+export LC_ALL=C.UTF-8
+
+subject=$(grep -m 1 -vE '^(#|[[:space:]]*$)' -- "$1" || true)
+refuse() {
+  cat >&2 <<TEXT
+commit-msg: $1
+  message: ${subject:-(empty)}
+  format:  <sign> <CODE> <message>
+  signs:   +  added or extended    -  reduced, removed, any deletion    ~  modified
+  codes:   ADD FIX REF UPD UPG CHG DEL REM DEP
+  example: ~ FIX Refuse a start without a base
+TEXT
+  exit 1
+}
+
+# Git writes these itself.
+[[ $subject == "Merge "* ]] && exit 0
+
+[[ $subject =~ ^[-+~]\ (ADD|FIX|REF|UPD|UPG|CHG|DEL|REM|DEP)\ [^[:space:]] ]] || refuse "wrong format"
+case ${subject:0:5} in
+  "~ DEP" | "- DEL" | "- REM") ;;
+  *DEP) refuse 'DEP goes with "~": the thing still works' ;;
+  *DEL | *REM) refuse 'DEL and REM are deletions and go with "-"' ;;
+esac
