@@ -4,3 +4,10 @@
 .claude/worktrees/
 .claude/agent-memory-local/
 CLAUDE.local.md
+
+# Never in the repository: images, installation media and the state of a VM.
+*.raw
+*.qcow2
+*.iso
+*.fd
+tpm2-00.permall
