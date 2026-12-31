@@ -37,11 +37,11 @@ So the tool uses `virsh create` only. It never calls `define` or `undefine`.
 
 ## Rules for deletion
 
-1. One function builds the path. It resolves links, and it accepts only `run` or `build` directly below the store.
-2. Before it deletes, it makes sure that the VM is off, that no process has the disk open, and that the subvolume is not read-only.
+1. One function builds the path. It resolves links, and it accepts only `run`, `build`, `run.deleting` and `build.deleting` directly below the store. For `base remove` alone, it also accepts `bases/<name>`, but never the generation that `current` points to.
+2. Before it deletes, it makes sure that the VM is off, that no process has the disk open, and that the subvolume is not read-only. Only `base remove` may delete a read-only subvolume, because every generation is one.
 3. A command that destroys work asks, or needs `--yes`. Without a terminal and without `--yes`, it refuses.
 4. No normal command deletes a base. Removing an old generation is its own command, needs the name of the generation, and refuses the current one.
-5. Rename first, then delete: `run` becomes `run.deleting`. An interrupted deletion is then visible, and the next start can finish it.
+5. Rename first, then delete: `run` becomes `run.deleting`, and `build` becomes `build.deleting`. An interrupted deletion is then visible. `win11 reset` finishes it, and `start` refuses until then.
 6. One lock (`flock`) covers each command that changes state.
 
 ## Tests

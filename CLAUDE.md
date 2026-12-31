@@ -32,7 +32,7 @@ The project has two goals, in this order: Windows feels fast, and every demo sta
 
 - The tool is one Bash script, `bin/win11`, with one domain template and one configuration file. Before you add a second script or a dependency, ask.
 - Start scripts with `set -euo pipefail`. Quote every variable. `shellcheck -S style` must be silent.
-- Every path that gets deleted is built in one function, which refuses anything outside `run/` or `build/` of the store.
+- Every path that gets deleted is built in one function, which refuses anything that rule 1 for deletion in the `vm-state` skill does not name.
 - Messages say what happened, what stayed unchanged, and what the user can do next.
 - Write code and documents in English, with short sentences. For documents, use the `simple-english` skill if it is available. Talk to the user in the language of the user.
 

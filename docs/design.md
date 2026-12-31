@@ -49,7 +49,7 @@ The place matters on this host. `/var/lib/libvirt/images` is inside `@`. The ima
 | ready | a base | `start`, `base update` |
 | running | `run/`, VM on | `stop`, `status`, `view` |
 | stopped | `run/`, VM off | `start` goes on with it, `reset`, `destroy` |
-| anything else | for example `run.deleting`, or a file is missing | `status` explains it, `reset` finishes a deletion, the rest refuses |
+| anything else | for example `run.deleting` or `build.deleting`, or a file is missing | `status` explains it, `reset` finishes a deletion, the rest refuses |
 
 `base seal` takes a read-only snapshot of `build/`. `base update` takes a writable snapshot of the current base as the new `build/`. The old generation stays until the maintainer removes it, so a bad update is undone by moving the link `current`.
 
