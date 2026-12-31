@@ -27,7 +27,7 @@ Commits carry the name `felegy <felegy@gmail.com>`. GitHub is reached over HTTPS
 
    Something else? Do not commit. See [when it stops](#when-it-stops).
 2. Branch from a fresh `main`: `git fetch origin`, then `git switch --no-track -c <name> origin/main`.
-3. Read `git status --short` and `git diff`. Only this change, and no output of a real machine.
+3. Read `git status --short` and `git diff`. Only this change, and no image, ISO, key, NVRAM or TPM state.
 4. `run-checks` for what changed.
 5. `git add` with file names, not `-A` or `.`: the maintainer's own ignore list may not be active here.
 6. Commit with a message as below, in single quotes: `git commit -m '~ FIX …'`. If the hook refuses it, correct the message.
@@ -44,20 +44,20 @@ Commits carry the name `felegy <felegy@gmail.com>`. GitHub is reached over HTTPS
   - `DEL` delete something unnecessary as a simplification, with no effect on behavior
   - `REM` remove a feature, API endpoint, etc. (decommissioning)
   - `DEP` deprecate: still works but must no longer be used (the phase before `REM`); always uses the `~` sign, e.g. `~ DEP api call is deprecated`
-- **Example:** `~ FIX Handle null summary in forecast endpoint`
+- **Example:** `~ FIX Refuse a start without a base`
 
 In this repository:
 
 | Change | First line |
 |---|---|
-| new collector, command, test or document, or an existing one can do more | `+ ADD Collector for connected displays` |
-| wrong behavior, or a wrong statement in a document | `~ FIX Refuse a plan with two documents` |
-| same behavior, better structure | `~ REF Split the plan parser` |
-| content brought up to date | `~ UPD Verified facts after the second host run` |
-| newer version of the SDK, a package or an action | `~ UPG YamlDotNet to the next minor version` |
-| other behavior, limit or default on purpose | `~ CHG Lower the output limit of the journal` |
-| unused code or text is gone, nothing behaves differently | `- DEL Unused fixture` |
-| a command, capability or contract field is gone | `- REM Option --raw` |
+| new command, test or document, or an existing one can do more | `+ ADD Command that seals a base` |
+| wrong behavior, or a wrong statement in a document | `~ FIX Refuse a start without a base` |
+| same behavior, better structure | `~ REF Build every store path in one function` |
+| content brought up to date | `~ UPD Verified facts after the first Windows start` |
+| newer version of a tool, a driver or an action | `~ UPG virtio-win to the next stable release` |
+| other behavior, limit or default on purpose | `~ CHG Lower the memory of the guest` |
+| unused code or text is gone, nothing behaves differently | `- DEL Unused test fixture` |
+| a command, option or setting is gone | `- REM Option --offline` |
 
 - English, and one line that says what the commit does. A body only if the change does not show the reason: an empty line, then short sentences.
 - One change per commit. If two codes fit, make two commits.
