@@ -1,0 +1,6 @@
+# Claude Code. settings.json and skills/ are shared and belong in the repository. These files are personal or temporary.
+# settings.local.json is also listed so that Claude Code does not add it to the global ignore list of the user.
+.claude/settings.local.json
+.claude/worktrees/
+.claude/agent-memory-local/
+CLAUDE.local.md
